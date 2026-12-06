@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Todo List</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+        .done { text-decoration: line-through; color: #888; }
+        .task { border: 1px solid #ddd; padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 6px; }
+        .priority-high { border-left: 5px solid #d33; }
+        .priority-medium { border-left: 5px solid #e90; }
+        .priority-low { border-left: 5px solid #3a3; }
+        nav a { margin-right: 1rem; }
+        .actions a, .actions button { margin-right: 0.5rem; }
+    </style>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <p>{{ done_count }} of {{ total }} tasks completed.</p>
+    <nav>
+        <a href="{% url 'task_list' %}">All</a>
+        <a href="{% url 'task_list' %}?status=active">Active</a>
+        <a href="{% url 'task_list' %}?status=completed">Completed</a>
+        <a href="{% url 'task_create' %}">+ Add Task</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    <hr>
+    {% for task in tasks %}
+        <div class="task priority-{{ task.priority }}">
+            <span class="{% if task.completed %}done{% endif %}">
+                <strong>{{ task.title }}</strong>
+                {% if task.description %} — {{ task.description }}{% endif %}
+            </span>
+            <br>
+            <small>
+                Priority: {{ task.get_priority_display }}
+                {% if task.due_date %} | Due: {{ task.due_date }}{% endif %}
+                | Created: {{ task.created_at|date:"Y-m-d H:i" }}
+            </small>
+            <div class="actions">
+                <form method="post" action="{% url 'task_toggle' task.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">{% if task.completed %}Mark undone{% else %}Mark done{% endif %}</button>
+                </form>
+                <a href="{% url 'task_update' task.pk %}">Edit</a>
+                <a href="{% url 'task_delete' task.pk %}">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No tasks yet. <a href="{% url 'task_create' %}">Add your first task</a>.</p>
+    {% endfor %}
+</body>
+</html>
