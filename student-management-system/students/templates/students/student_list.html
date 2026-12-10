@@ -1,0 +1,41 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Students — Student Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Students</h2>
+  <form method="get" class="search-bar">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name, ID or email…">
+    <select name="department">
+      <option value="">All departments</option>
+      {% for dept in departments %}
+        <option value="{{ dept.pk }}" {% if dept.pk|stringformat:"s" == selected_department %}selected{% endif %}>{{ dept.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <p><a class="btn" href="{% url 'student_create' %}">+ Add Student</a></p>
+  {% if students %}
+    <table>
+      <tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Enrolled</th><th>Status</th><th></th></tr>
+      {% for student in students %}
+        <tr>
+          <td>{{ student.student_id }}</td>
+          <td><a href="{% url 'student_detail' student.pk %}">{{ student.full_name }}</a></td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.department|default:"—" }}</td>
+          <td>{{ student.enrollment_date }}</td>
+          <td>{% if student.is_active %}Active{% else %}Inactive{% endif %}</td>
+          <td>
+            <a href="{% url 'student_update' student.pk %}">Edit</a> |
+            <a href="{% url 'student_delete' student.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No students found.</p>
+  {% endif %}
+</div>
+{% endblock %}

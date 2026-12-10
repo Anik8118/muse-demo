@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Management System{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+    header { background: #1f4e79; color: #fff; padding: 1rem 2rem; }
+    header a { color: #fff; text-decoration: none; }
+    nav { background: #2e6da4; padding: 0.5rem 2rem; }
+    nav a { color: #fff; margin-right: 1.2rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .card { background: #fff; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #eef3f8; }
+    .btn { display: inline-block; padding: 0.4rem 0.9rem; background: #1f4e79; color: #fff;
+           border-radius: 4px; text-decoration: none; border: none; cursor: pointer; }
+    .btn.danger { background: #b02a30; }
+    .btn.secondary { background: #6c757d; }
+    .messages { list-style: none; padding: 0; }
+    .messages li { background: #d4edda; border: 1px solid #a3d9a5; padding: 0.6rem;
+                   border-radius: 4px; margin-bottom: 0.8rem; }
+    form p { margin-bottom: 0.8rem; }
+    form label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+    form input, form select, form textarea { width: 100%; padding: 0.5rem;
+           border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    form input[type="checkbox"] { width: auto; }
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 130px; text-align: center; }
+    .stat strong { font-size: 1.8rem; display: block; color: #1f4e79; }
+    .search-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .search-bar input, .search-bar select { flex: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="{% url 'dashboard' %}">Student Management System</a></h1>
+  </header>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'student_list' %}">Students</a>
+    <a href="{% url 'department_list' %}">Departments</a>
+    <a href="{% url 'course_list' %}">Courses</a>
+    <a href="/admin/">Admin</a>
+  </nav>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

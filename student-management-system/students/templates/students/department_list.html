@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Departments — Student Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Departments</h2>
+  <p><a class="btn" href="{% url 'department_create' %}">+ Add Department</a></p>
+  {% if departments %}
+    <table>
+      <tr><th>Code</th><th>Name</th><th>Courses</th><th>Students</th></tr>
+      {% for dept in departments %}
+        <tr>
+          <td>{{ dept.code }}</td>
+          <td>{{ dept.name }}</td>
+          <td>{{ dept.courses.count }}</td>
+          <td>{{ dept.students.count }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No departments yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

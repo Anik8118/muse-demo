@@ -1,0 +1,43 @@
+{% extends 'students/base.html' %}
+
+{% block title %}{{ student.full_name }} — Student Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ student.full_name }}</h2>
+  <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+  <p><strong>Email:</strong> {{ student.email }}</p>
+  <p><strong>Phone:</strong> {{ student.phone|default:"—" }}</p>
+  <p><strong>Gender:</strong> {{ student.get_gender_display }}</p>
+  <p><strong>Date of birth:</strong> {{ student.date_of_birth|default:"—" }}</p>
+  <p><strong>Department:</strong> {{ student.department|default:"—" }}</p>
+  <p><strong>Enrollment date:</strong> {{ student.enrollment_date }}</p>
+  <p><strong>Status:</strong> {% if student.is_active %}Active{% else %}Inactive{% endif %}</p>
+  <p><strong>Address:</strong> {{ student.address|default:"—"|linebreaksbr }}</p>
+  <p>
+    <a class="btn" href="{% url 'student_update' student.pk %}">Edit</a>
+    <a class="btn danger" href="{% url 'student_delete' student.pk %}">Delete</a>
+    <a class="btn secondary" href="{% url 'enrollment_create_for_student' student.pk %}">+ Enroll in Course</a>
+    <a class="btn secondary" href="{% url 'student_list' %}">Back to list</a>
+  </p>
+</div>
+
+<div class="card">
+  <h3>Enrollments</h3>
+  {% if enrollments %}
+    <table>
+      <tr><th>Course</th><th>Semester</th><th>Grade</th><th>Enrolled on</th></tr>
+      {% for enrollment in enrollments %}
+        <tr>
+          <td>{{ enrollment.course }}</td>
+          <td>{{ enrollment.semester }}</td>
+          <td>{{ enrollment.grade|default:"—" }}</td>
+          <td>{{ enrollment.enrolled_on }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Not enrolled in any course yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Courses — Student Management System{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Courses</h2>
+  <p><a class="btn" href="{% url 'course_create' %}">+ Add Course</a></p>
+  {% if courses %}
+    <table>
+      <tr><th>Code</th><th>Title</th><th>Department</th><th>Credits</th></tr>
+      {% for course in courses %}
+        <tr>
+          <td>{{ course.code }}</td>
+          <td>{{ course.title }}</td>
+          <td>{{ course.department }}</td>
+          <td>{{ course.credit_hours }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No courses yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
