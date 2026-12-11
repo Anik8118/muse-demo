@@ -1,0 +1,48 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+  {% if category %}{{ category.name }} — {% endif %}
+  {% if tag %}Tag: {{ tag.name }} — {% endif %}
+  Posts — Blog
+{% endblock %}
+
+{% block content %}
+<h2>
+  {% if category %}Posts in {{ category.name }}
+  {% elif tag %}Posts tagged "{{ tag.name }}"
+  {% else %}All Posts{% endif %}
+</h2>
+
+<form class="search-bar" method="get">
+  <input type="search" name="q" placeholder="Search posts..." value="{{ query }}">
+  <select name="tag">
+    <option value="">All tags</option>
+    {% for t in tags %}
+      <option value="{{ t.slug }}" {% if tag and tag.slug == t.slug %}selected{% endif %}>{{ t.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<p>
+  {% for c in categories %}
+    <a class="tag" href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+  {% endfor %}
+</p>
+
+{% for post in posts %}
+  <div class="card">
+    <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+    <p class="meta">By {{ post.author }} &middot;
+      {% if post.published_at %}{{ post.published_at|date:"d M Y" }}{% endif %}
+      {% if post.category %} &middot; {{ post.category.name }}{% endif %}</p>
+    <p>{{ post.content|truncatewords:40 }}</p>
+    {% for t in post.tags.all %}
+      <a class="tag" href="{% url 'post_list' %}?tag={{ t.slug }}">{{ t.name }}</a>
+    {% endfor %}
+    <p><a class="btn" href="{{ post.get_absolute_url }}">Read more</a></p>
+  </div>
+{% empty %}
+  <div class="card"><p>No posts found.</p></div>
+{% endfor %}
+{% endblock %}

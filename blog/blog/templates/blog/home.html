@@ -1,0 +1,44 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Home — Blog{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Welcome to the Blog</h2>
+  <p>Read the latest posts, browse by category or tag, and leave a comment.</p>
+  <a class="btn" href="{% url 'post_create' %}">Write a Post</a>
+  <a class="btn secondary" href="{% url 'post_list' %}">All Posts</a>
+</div>
+
+<div class="card">
+  <div class="stats">
+    <div class="stat"><strong>{{ published_count }}</strong>Published posts</div>
+    <div class="stat"><strong>{{ draft_count }}</strong>Drafts</div>
+    <div class="stat"><strong>{{ category_count }}</strong>Categories</div>
+    <div class="stat"><strong>{{ comment_count }}</strong>Comments</div>
+  </div>
+</div>
+
+<h2>Latest Posts</h2>
+{% for post in latest_posts %}
+  <div class="card">
+    <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+    <p class="meta">By {{ post.author }} &middot;
+      {% if post.published_at %}{{ post.published_at|date:"d M Y" }}{% endif %}
+      {% if post.category %} &middot; {{ post.category.name }}{% endif %}</p>
+    <p>{{ post.content|truncatewords:40 }}</p>
+    <a class="btn" href="{{ post.get_absolute_url }}">Read more</a>
+  </div>
+{% empty %}
+  <div class="card"><p>No published posts yet. <a href="{% url 'post_create' %}">Write the first one</a>.</p></div>
+{% endfor %}
+
+<div class="card">
+  <h3>Categories</h3>
+  {% for category in categories %}
+    <a class="tag" href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+  {% empty %}
+    <p>No categories yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

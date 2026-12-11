@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Tags — Blog{% endblock %}
+
+{% block content %}
+<h2>Tags</h2>
+<p><a class="btn" href="{% url 'tag_create' %}">Add a Tag</a></p>
+<div class="card">
+  {% for tag in tags %}
+    <a class="tag" href="{% url 'post_list' %}?tag={{ tag.slug }}">{{ tag.name }} ({{ tag.posts.count }})</a>
+  {% empty %}
+    <p>No tags yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} — Blog{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ post.title }}</h2>
+  <p class="meta">By {{ post.author }} &middot;
+    {% if post.published_at %}{{ post.published_at|date:"d M Y, H:i" }}{% endif %}
+    {% if post.category %} &middot; Category:
+    <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>{% endif %}
+    &middot; Status: {{ post.get_status_display }}</p>
+  {% for t in post.tags.all %}
+    <a class="tag" href="{% url 'post_list' %}?tag={{ t.slug }}">{{ t.name }}</a>
+  {% endfor %}
+  <div class="post-body">{{ post.content }}</div>
+  <p>
+    <a class="btn" href="{% url 'post_update' post.slug %}">Edit</a>
+    <a class="btn danger" href="{% url 'post_delete' post.slug %}">Delete</a>
+    <a class="btn secondary" href="{% url 'post_list' %}">Back to posts</a>
+  </p>
+</div>
+
+<div class="card">
+  <h3>Comments ({{ comments|length }})</h3>
+  {% for comment in comments %}
+    <div class="comment">
+      <p class="meta"><strong>{{ comment.author_name }}</strong> &middot; {{ comment.created_at|date:"d M Y, H:i" }}</p>
+      <p>{{ comment.body }}</p>
+    </div>
+  {% empty %}
+    <p>No comments yet. Be the first to comment.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Leave a Comment</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Post Comment</button>
+  </form>
+</div>
+{% endblock %}
