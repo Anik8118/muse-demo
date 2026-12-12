@@ -1,0 +1,26 @@
+{% extends 'library/base.html' %}
+{% block title %}Members — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Members</h2>
+  <form class="search-bar" method="get">
+    <input type="search" name="q" placeholder="Search by name, email or membership ID…" value="{{ query }}">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <p><a class="btn" href="{% url 'member_create' %}">Add Member</a></p>
+  {% if members %}
+  <table>
+    <tr><th>Name</th><th>Membership ID</th><th>Email</th><th>Books Out</th><th>Active</th></tr>
+    {% for member in members %}
+    <tr>
+      <td><a href="{% url 'member_detail' member.pk %}">{{ member.name }}</a></td>
+      <td>{{ member.membership_id }}</td>
+      <td>{{ member.email }}</td>
+      <td>{{ member.active_loans.count }}</td>
+      <td>{{ member.is_active|yesno:"Yes,No" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No members found.</p>{% endif %}
+</div>
+{% endblock %}

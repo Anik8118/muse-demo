@@ -1,0 +1,58 @@
+{% extends 'library/base.html' %}
+{% block title %}Dashboard — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Library Dashboard</h2>
+  <div class="stats">
+    <div class="stat"><strong>{{ total_books }}</strong>Total Books</div>
+    <div class="stat"><strong>{{ total_titles }}</strong>Titles</div>
+    <div class="stat"><strong>{{ issued }}</strong>Issued</div>
+    <div class="stat"><strong>{{ available }}</strong>Available</div>
+    <div class="stat warn"><strong>{{ overdue }}</strong>Overdue</div>
+    <div class="stat"><strong>{{ total_members }}</strong>Members</div>
+    <div class="stat"><strong>{{ total_authors }}</strong>Authors</div>
+  </div>
+  <p>
+    <a class="btn" href="{% url 'issue_book' %}">Issue a Book</a>
+    <a class="btn secondary" href="{% url 'book_create' %}">Add Book</a>
+    <a class="btn secondary" href="{% url 'member_create' %}">Add Member</a>
+  </p>
+</div>
+
+{% if overdue_issues %}
+<div class="card">
+  <h3>⚠ Overdue Books</h3>
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Due Date</th><th>Days Late</th></tr>
+    {% for issue in overdue_issues %}
+    <tr>
+      <td><a href="{% url 'book_detail' issue.book.pk %}">{{ issue.book.title }}</a></td>
+      <td>{{ issue.member.name }}</td>
+      <td class="overdue">{{ issue.due_date }}</td>
+      <td class="overdue">{{ issue.days_overdue }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Recent Issues</h3>
+  {% if recent_issues %}
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr>
+    {% for issue in recent_issues %}
+    <tr>
+      <td><a href="{% url 'book_detail' issue.book.pk %}">{{ issue.book.title }}</a></td>
+      <td>{{ issue.member.name }}</td>
+      <td>{{ issue.issue_date }}</td>
+      <td>{{ issue.due_date }}</td>
+      <td>{{ issue.get_status_display }}{% if issue.is_overdue %} <span class="badge warn">Overdue</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No books issued yet. <a href="{% url 'issue_book' %}">Issue the first book</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

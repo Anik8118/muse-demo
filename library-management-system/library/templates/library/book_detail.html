@@ -1,0 +1,46 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ book.title }} — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ book.title }}</h2>
+  <p class="meta">by <a href="{% url 'author_detail' book.author.pk %}">{{ book.author.name }}</a>
+    {% if book.category %} · {{ book.category.name }}{% endif %}</p>
+  <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+  {% if book.published_date %}<p><strong>Published:</strong> {{ book.published_date }}</p>{% endif %}
+  <p><strong>Copies:</strong> {{ book.available_copies }} available of {{ book.total_copies }}
+    {% if book.is_available %}<span class="badge">Available</span>{% else %}<span class="badge warn">All issued</span>{% endif %}</p>
+  {% if book.description %}<p>{{ book.description }}</p>{% endif %}
+  <p>
+    <a class="btn" href="{% url 'issue_book' %}">Issue this Book</a>
+    <a class="btn secondary" href="{% url 'book_update' book.pk %}">Edit</a>
+    <a class="btn danger" href="{% url 'book_delete' book.pk %}">Delete</a>
+  </p>
+</div>
+{% if active_issues %}
+<div class="card">
+  <h3>Currently Issued</h3>
+  <table>
+    <tr><th>Member</th><th>Issued</th><th>Due</th><th></th></tr>
+    {% for issue in active_issues %}
+    <tr>
+      <td>{{ issue.member.name }}</td>
+      <td>{{ issue.issue_date }}</td>
+      <td {% if issue.is_overdue %}class="overdue"{% endif %}>{{ issue.due_date }}</td>
+      <td><a href="{% url 'return_book' issue.pk %}">Return</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% if past_issues %}
+<div class="card">
+  <h3>Past Loans</h3>
+  <table>
+    <tr><th>Member</th><th>Issued</th><th>Returned</th></tr>
+    {% for issue in past_issues %}
+    <tr><td>{{ issue.member.name }}</td><td>{{ issue.issue_date }}</td><td>{{ issue.return_date }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

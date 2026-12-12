@@ -1,0 +1,30 @@
+{% extends 'library/base.html' %}
+{% block title %}Issues — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Book Issues</h2>
+  <p>
+    <a class="btn" href="{% url 'issue_book' %}">Issue a Book</a>
+    <a class="btn secondary" href="{% url 'issue_list' %}">All</a>
+    <a class="btn secondary" href="{% url 'issue_list' %}?status=issued">Issued</a>
+    <a class="btn secondary" href="{% url 'issue_list' %}?status=overdue">Overdue</a>
+    <a class="btn secondary" href="{% url 'issue_list' %}?status=returned">Returned</a>
+  </p>
+  {% if issues %}
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th><th></th></tr>
+    {% for issue in issues %}
+    <tr>
+      <td><a href="{% url 'book_detail' issue.book.pk %}">{{ issue.book.title }}</a></td>
+      <td><a href="{% url 'member_detail' issue.member.pk %}">{{ issue.member.name }}</a></td>
+      <td>{{ issue.issue_date }}</td>
+      <td {% if issue.is_overdue %}class="overdue"{% endif %}>{{ issue.due_date }}</td>
+      <td>{{ issue.return_date|default:"—" }}</td>
+      <td>{{ issue.get_status_display }}{% if issue.is_overdue %} <span class="badge warn">Overdue</span>{% endif %}</td>
+      <td>{% if issue.status == 'issued' %}<a href="{% url 'return_book' issue.pk %}">Return</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No issues{% if status %} with this status{% endif %}.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ member.name }} — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ member.name }}</h2>
+  <p><strong>Membership ID:</strong> {{ member.membership_id }}</p>
+  <p><strong>Email:</strong> {{ member.email }}</p>
+  {% if member.phone %}<p><strong>Phone:</strong> {{ member.phone }}</p>{% endif %}
+  <p><strong>Joined:</strong> {{ member.joined_date }}</p>
+  <p><strong>Status:</strong> {{ member.is_active|yesno:"Active,Inactive" }}</p>
+  <p><a class="btn" href="{% url 'issue_book' %}">Issue a Book</a></p>
+</div>
+{% if active_loans %}
+<div class="card">
+  <h3>Books Currently Borrowed</h3>
+  <table>
+    <tr><th>Book</th><th>Issued</th><th>Due</th><th></th></tr>
+    {% for issue in active_loans %}
+    <tr>
+      <td><a href="{% url 'book_detail' issue.book.pk %}">{{ issue.book.title }}</a></td>
+      <td>{{ issue.issue_date }}</td>
+      <td {% if issue.is_overdue %}class="overdue"{% endif %}>{{ issue.due_date }}</td>
+      <td><a href="{% url 'return_book' issue.pk %}">Return</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% if past_loans %}
+<div class="card">
+  <h3>Past Loans</h3>
+  <table>
+    <tr><th>Book</th><th>Issued</th><th>Returned</th></tr>
+    {% for issue in past_loans %}
+    <tr><td>{{ issue.book.title }}</td><td>{{ issue.issue_date }}</td><td>{{ issue.return_date }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

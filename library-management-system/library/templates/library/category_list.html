@@ -1,0 +1,15 @@
+{% extends 'library/base.html' %}
+{% block title %}Categories — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Categories</h2>
+  <p><a class="btn" href="{% url 'category_create' %}">Add Category</a></p>
+  {% if categories %}
+  <ul>
+    {% for cat in categories %}
+    <li><a href="{% url 'book_list' %}?category={{ cat.pk }}">{{ cat.name }}</a> ({{ cat.books.count }} books){% if cat.description %} — {{ cat.description }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>No categories yet.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ author.name }} — Library{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ author.name }}</h2>
+  {% if author.email %}<p><strong>Email:</strong> {{ author.email }}</p>{% endif %}
+  {% if author.bio %}<p>{{ author.bio }}</p>{% endif %}
+</div>
+<div class="card">
+  <h3>Books by {{ author.name }}</h3>
+  {% if books %}
+  <ul>
+    {% for book in books %}
+    <li><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a> ({{ book.available_copies }}/{{ book.total_copies }} available)</li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>No books by this author yet.</p>{% endif %}
+</div>
+{% endblock %}
